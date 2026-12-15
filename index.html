@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
+<title>J.A.R.V.I.S.</title>
+<style>
+:root{color-scheme:dark;--cyan:#62dcff;--blue:#268bff;--muted:#7d9bb4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#102b48 0,#071321 38%,#030711 78%);color:#eaf8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;justify-content:center;align-items:center;padding:24px 18px}
+main{width:min(100%,480px);text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:2px;color:#8fb4ca}
+.status{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#42e5a5;box-shadow:0 0 12px #42e5a5}
+h1{font-size:30px;letter-spacing:8px;font-weight:300;margin:32px 0 4px;text-shadow:0 0 20px #2c9bff}
+.sub{font-size:10px;letter-spacing:4px;color:#7da9c5}
+.core-wrap{height:310px;display:grid;place-items:center;position:relative;margin:20px auto}
+.core{width:230px;height:230px;border-radius:50%;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 18px #138edb)}
+.ring{position:absolute;border:1px solid #45c8ff;border-radius:50%;inset:0;box-shadow:inset 0 0 20px #1a8bc433,0 0 18px #178edb33}
+.r2{inset:13px;border-style:dashed;opacity:.65;animation:spin 24s linear infinite}
+.r3{inset:29px;border-width:2px;border-color:#1d8fdc;box-shadow:0 0 25px #1688cc66}
+.r4{inset:48px;border-color:#80e7ff;opacity:.75}
+.orb{width:105px;height:105px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#d9fbff 0,#73ddff 8%,#148bd7 28%,#07345d 62%,#020b19 78%);box-shadow:0 0 25px #4ccaff,0 0 65px #147bdc88,inset 0 0 20px #9deeff}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #3daeff55;border-radius:50%;inset:-22px;animation:pulse 3s ease-in-out infinite}
+.core:after{inset:-42px;animation-delay:1.5s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(.94);opacity:.2}50%{transform:scale(1.05);opacity:.75}}
+.state{font-size:12px;letter-spacing:3px;color:var(--cyan);margin-top:-6px}
+.reply{min-height:48px;margin:17px auto 24px;color:#b8d5e7;font-size:14px;line-height:1.5;max-width:330px}
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{border:1px solid #328fc4;background:#0b2944;color:#e8faff;border-radius:14px;padding:14px 18px;font-size:13px;letter-spacing:1px;min-width:145px;box-shadow:0 0 18px #1266a322}
+button.primary{background:linear-gradient(135deg,#0d75b6,#12416d);border-color:#6adfff;box-shadow:0 0 24px #168bd655}
+button:active{transform:scale(.98)}
+.note{margin:28px auto 0;color:#6f8da5;font-size:11px;line-height:1.5;max-width:340px}
+footer{margin-top:24px;font-size:9px;letter-spacing:3px;color:#456780}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><span>PERSONAL AI SYSTEM</span><span class="status"><i class="dot"></i> INTERFACCIA ATTIVA</span></div>
+ <h1>J.A.R.V.I.S.</h1><div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+ <div class="core-wrap"><div class="core"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="orb"></div></div></div>
+ <div class="state" id="state">IN ATTESA</div>
+ <div class="reply" id="reply">Buonasera. J.A.R.V.I.S. è pronto. Come posso esserle utile?</div>
+ <div class="controls">
+  <button class="primary" id="talk">▶ PARLA CON JARVIS</button>
+  <button id="claude">APRI CLAUDE</button>
+ </div>
+ <div class="note">Questa è la prima interfaccia dimostrativa. Il collegamento diretto al modello Claude e l'ascolto continuo non sono ancora attivi.</div>
+ <footer>J.A.R.V.I.S. · PERSONAL INTERFACE</footer>
+</main>
+<script>
+const state=document.getElementById('state'), reply=document.getElementById('reply');
+document.getElementById('talk').addEventListener('click',()=>{
+ state.textContent='PRONTO ALLA CONVERSAZIONE';
+ reply.textContent='Per parlare con il mio motore AI, apra Claude. Questa interfaccia non invia ancora messaggi a Claude.';
+ if ('speechSynthesis' in window) {
+  const u=new SpeechSynthesisUtterance('Buonasera, signore. Per conversare con me, apra Claude.');
+  u.lang='it-IT';u.rate=.92;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+ }
+});
+document.getElementById('claude').addEventListener('click',()=>{window.location.href='https://claude.ai';});
+</script>
+</body></html>
