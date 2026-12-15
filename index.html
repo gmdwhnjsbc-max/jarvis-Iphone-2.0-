@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
+<title>J.A.R.V.I.S.</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 42%,#102b49 0,#071321 38%,#030711 78%);color:#d9f4ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:min(100%,440px);text-align:center}
+.kicker{font-size:11px;letter-spacing:5px;color:#65cfff;margin-bottom:12px}
+h1{font-size:36px;letter-spacing:8px;font-weight:300;margin:0 0 8px;text-shadow:0 0 20px #36baff}
+.sub{font-size:11px;letter-spacing:3px;color:#7eabc6}
+.core{width:220px;height:220px;margin:42px auto 28px;border-radius:50%;border:1px solid #42c8ff;box-shadow:0 0 22px #168dcc,inset 0 0 28px #168dcc55;display:grid;place-items:center;position:relative}
+.core:before,.core:after{content:"";position:absolute;border-radius:50%;border:1px solid #2b9edb88}
+.core:before{inset:13px;border-style:dashed;animation:spin 24s linear infinite}
+.core:after{inset:29px;box-shadow:inset 0 0 25px #36baff33}
+.eye{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#d8f8ff 0,#62d9ff 18%,#168bd4 45%,#092c52 72%);box-shadow:0 0 28px #4ccaff;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{min-height:24px;font-size:12px;letter-spacing:2px;color:#83dfff;margin:20px 0 24px}
+button{width:100%;border:1px solid #38bfff;background:linear-gradient(180deg,#123b5b,#081a2b);color:#e5faff;border-radius:12px;padding:17px 14px;font-size:13px;letter-spacing:2px;font-weight:600;margin:7px 0;box-shadow:0 0 18px #168dcc33}
+button:active{transform:scale(.985);background:#164a6d}
+.note{font-size:11px;line-height:1.6;color:#7195ad;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">PERSONAL ASSISTANT SYSTEM</div>
+  <h1>J.A.R.V.I.S.</h1>
+  <div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+  <div class="core" aria-hidden="true"><div class="eye"></div></div>
+  <div class="status" id="status" aria-live="polite">SISTEMA PRONTO</div>
+  <button id="speak">▶ &nbsp; PARLA CON JARVIS</button>
+  <button id="claude">✦ &nbsp; APRI CLAUDE</button>
+  <div class="note">Versione dimostrativa · La voce usa il motore vocale del dispositivo.<br>La conversazione AI si apre separatamente in Claude.</div>
+</main>
+<script>
+const statusEl = document.getElementById('status');
+document.getElementById('speak').addEventListener('click', () => {
+  try {
+    if (!('speechSynthesis' in window)) {
+      statusEl.textContent = 'VOCE NON SUPPORTATA IN QUESTO BROWSER';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance('Buonasera, signore. JARVIS è operativo. Come posso esserle utile?');
+    utterance.lang = 'it-IT';
+    utterance.rate = 0.92;
+    utterance.pitch = 0.85;
+    utterance.onstart = () => statusEl.textContent = 'JARVIS STA PARLANDO...';
+    utterance.onend = () => statusEl.textContent = 'SISTEMA PRONTO';
+    utterance.onerror = () => statusEl.textContent = 'ERRORE VOCALE: APRI IL SITO IN SAFARI';
+    window.speechSynthesis.speak(utterance);
+  } catch (e) {
+    statusEl.textContent = 'ERRORE VOCALE: APRI IL SITO IN SAFARI';
+  }
+});
+document.getElementById('claude').addEventListener('click', () => {
+  window.location.href = 'https://claude.ai';
+});
+</script>
+</body>
+</html>
